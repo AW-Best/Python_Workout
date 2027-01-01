@@ -7,16 +7,16 @@ def print_scores(dirname):
         scores[filename] = {}
         with open(filename) as infile:
             for result in json.load(infile):
-                for subject, scores in result.items():
+                for subject, score in result.items():
                     scores[filename].setdefault(subject, [])
-                    scores[filename][subject].append(scores)
+                    scores[filename][subject].append(score)
 
     for one_class in scores:
         print(f'Class: {one_class}')
-        for subject, scores in scores[one_class].items():
-            min_score = min(scores)
-            max_score = max(scores)
-            avg_score = sum(scores) / len(scores)
+        for subject, subject_scores in scores[one_class].items():
+            min_score = min(subject_scores)
+            max_score = max(subject_scores)
+            avg_score = sum(subject_scores) / len(subject_scores)
             print(f'  Subject: {subject}, Average Score: {avg_score:.2f}')
 
 print()
